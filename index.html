@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Rosavella — كروشيه مصنوع يدويًا في طنجة، المغرب.">
+    <title>Rosavella | Handmade Crochet</title>
+    <style>
+        :root {
+            --purple: hwb(251 35% 26%);
+            --lav: #cabbe7;
+            --cream: #ffffff;
+            --ink: #292331
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.8
+        }
+
+        header {
+            background: white;
+            padding: 16px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 12px #27133412
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            color: var(--purple);
+            font-size: 27px;
+            letter-spacing: 2px
+        }
+        .logo img {
+         width: 120px;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        }
+        nav a {
+            margin-inline: 10px;
+            color: var(--purple);
+            text-decoration: none
+        }
+
+        section {
+            padding: 55px 6%
+        }
+
+        .hero {
+            background: linear-gradient(130deg, #a18ab8, #faf0df);
+            text-align: center;
+            padding: 50px 20px
+        }
+
+        .hero h1 {
+            color: var(--purple);
+            font-size: clamp(32px, 6vw, 55px);
+            margin: 0
+        }
+
+        .hero p {
+            font-size: 18px
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            text-decoration: none;
+            padding: 10px 50px;
+            border-radius: 30px;
+            border: 0;
+            cursor: pointer;
+            font: inherit
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: auto
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--purple);
+            font-size: 28px
+        }
+
+        .filters {
+            text-align: center;
+            margin: 25px 0
+        }
+
+        .filters button {
+            border: 3px solid #ac8cc6;
+            background: white;
+            color: var(--purple);
+            border-radius: 22px;
+            padding: 8px 17px;
+            margin: 4px;
+            cursor: pointer
+        }
+
+        .filters button.active {
+            background: var(--purple);
+            color: white
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px
+        }
+
+        .product {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #291a3512
+        }
+
+        .placeholder {
+            height: 220px;
+            background: linear-gradient(135deg, #a39d7f, #8052b9);
+            display: grid;
+            place-items: center;
+            color: var(--purple);
+            font-size: 65px
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block
+        }
+
+        .details {
+            padding: 18px
+        }
+
+        .details h3 {
+            margin: 0;
+            color: var(--purple)
+        }
+
+        .price {
+            font-weight: bold
+        }
+
+        .about {
+            background: var(--lav);
+            text-align: center
+        }
+
+        .contact {
+            text-align: center
+        }
+
+        footer {
+            text-align: center;
+            background: var(--purple);
+            color: white;
+            padding: 25px
+        }
+
+        footer a {
+            color: white
+        }
+
+        @media(max-width:600px) {
+            header {
+                justify-content: center
+            }
+
+            nav {
+                text-align: center
+            }
+
+            nav a {
+                margin-inline: 5px;
+                font-size: 14px
+            }
+
+            section {
+                padding: 40px 5%
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+    <img src="images/logo.jpeg" alt="Rosavella"></div>
+        <nav><a href="#home">الرئيسية</a><a href="#products">منتجاتنا</a><a href="#about">من نحن</a><a
+                href="#contact">تواصلي معنا </a></nav>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <h1>♡ Rosavella ♡</h1>
+            <p>قطع كروشيه مميزة، صنعت بحب و عناية</p>
+            <p>Handmade Crochet · Tangier, Morocco</p><a class="btn" href="#products">اكتشفي مجموعتنا</a>
+        </section>
+        <section id="products">
+            <div class="wrap">
+                <h2>منتجاتنا</h2>
+                <div class="filters" aria-label="تصفية المنتجات"><button class="active"
+                        data-filter="all">الكل</button><button data-filter="baby">للأطفال</button><button
+                        data-filter="accessory">إكسسوارات</button><button data-filter="home">ديكور المنزل</button><button data-filter="home">ملابس الشتاء</button></div>
+                <div class="grid" id="grid"></div>
+            </div>
+        </section>
+        <section class="about" id="about">
+            <div class="wrap">
+                <h2>من نحن</h2>
+                <p>في <strong>Rosavella</strong> نحول الخيوط إلى قطع كروشيه مصنوعة يدويًا بعناية، لتكون هدية مميزة أو لمسة جميلة في يومك.
+                </p>
+            </div>
+        </section>
+        <section class="contact" id="contact">
+            <h2>اطلبي قطعتكِ</h2>
+            <p>للطلب والاستفسار، راسلنا على إنستغرام.</p><a class="btn"
+                href="https://www.instagram.com/rosavella_crochet/" target="_blank" rel="noopener noreferrer">تواصل معنا عبر
+                instagram ♡</a>
+        </section>
+    </main>
+    <footer>© <span id="year"></span> Rosavella · Handmade with love</footer>
+    <script>
+        // عدّلي المنتجات هنا. ضعي صورك داخل مجلد images ثم اكتبي مسار الصورة.
+        // السعر null يعني أن السعر لم يُحدّد بعد.
+        const products = [
+            { name: 'بطانية بوكيه الورد flower boucket blanket ', category: 'baby', price: 350, image: 'images/blanket.jpeg', emoji: '🌹', description: 'بطانية كروشيه بتصميم ورود أنيق (الثمن حسب المقاس )   ' },
+            { name: 'حافظة مناديل ', category: 'home', price: 70, image: 'images/clinex.jpeg', emoji: '🌹', description: 'حافظة مناديل كروشيه بشكل بوكيه الورد بتصميم أنيق' },
+            { name: "مفارش طاولات",category: "home", price: 85, image: "images/table.jpeg", emoji: "🤎", description: "مفارش طاولات متوفرة بجميع المقاسات و الألوان \nالثمن حسب المقاس ابتداءا من 85dh \n85dh/25cm\n165dh/50cm \n250dh/70cm\n300dh/1m\n"},
+            { name: 'قاعدة كوب Coasters ', category: 'home', price: 25, image: 'images/coasters.jpeg', emoji: '☕', description: 'تفاصيل كروشيه لطاولتك' },
+            { name: 'بوتيات أطفال Baby booties ', category: 'baby', price: 50, image: 'images/babybooties.jpeg', emoji: '🧶', description: 'بوتيات صغيرة مصنوعة يدويًا' },
+            { name: ' تدفئة اليدين Handwarmers ', category: 'accessory', price: 45, image: 'images/handwarmers2.jpeg', emoji: '🧤', description: 'قطعة دافئة بلمسة أنيقة' },
+            { name: '  باندا الشعر  headband ', category: 'accessory', price: 35, image: 'images/headband.jpeg', emoji: '🧤', description: 'قطعة دافئة بلمسة أنيقة   متوفرة بجميع الألوان ' },
+            { name: 'علاقة مفاتيح keyChain', category: 'accessory', price: 15, image: 'images/keychain.jpeg', emoji: '🎀', description: 'إكسسوار لطيف للمفاتيح والحقائب' },
+        ];
+        const grid = document.getElementById('grid');
+        function render(filter = 'all') {
+            grid.replaceChildren();
+            products.filter(p => filter === 'all' || p.category === filter).forEach(p => {
+                const card = document.createElement('article'); card.className = 'product';
+                const media = p.image ? document.createElement('img') : document.createElement('div');
+                if (p.image) { media.src = p.image; media.alt = p.name; media.loading = 'lazy'; media.onerror = () => { media.replaceWith(Object.assign(document.createElement('div'), { className: 'placeholder', textContent: p.emoji })) } } else { media.className = 'placeholder'; media.textContent = p.emoji }
+                const details = document.createElement('div'); details.className = 'details';
+                const title = document.createElement('h3'); title.textContent = p.name;
+                const desc = document.createElement('p'); desc.textContent = p.description;
+                const price = document.createElement('p'); price.className = 'price'; price.textContent = p.price === null ? 'السعر عند الطلب' : p.price + ' DH';
+                const link = document.createElement('a'); link.className = 'btn'; link.href = 'https://www.instagram.com/rosavella_crochet/'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'للطلب و الاستفسار ';
+                details.append(title, desc, price, link); card.append(media, details); grid.append(card);
+            });
+        }
+        document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active')); button.classList.add('active'); render(button.dataset.filter) }));
+        document.getElementById('year').textContent = new Date().getFullYear(); render();
+    </script>
+</body>
+
+</html>
