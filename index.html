@@ -54,12 +54,20 @@
         display: block;
         object-fit: contain;
         }
-        nav a {
-            margin-inline: 10px;
-            color: var(--purple);
-            text-decoration: none
+        nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
         }
 
+        nav a {
+         font-style: normal;
+        white-space: nowrap;
+        margin-inline: 8px;
+        color: var(--purple);
+        text-decoration: none;
+        }
         section {
             padding: 55px 6%
         }
