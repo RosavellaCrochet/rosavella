@@ -68,6 +68,28 @@
         color: var(--purple);
         text-decoration: none;
         }
+
+.cart-button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    margin-inline: 5px;
+}
+
+#cart-count {
+    background: white;
+    color: var(--purple);
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
         section {
             padding: 55px 6%
         }
@@ -172,7 +194,22 @@
         .price {
             font-weight: bold
         }
+        .product .btn {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+}
 
+#cart-items button {
+    background: var(--lav);
+    color: var(--purple);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin: 4px;
+    font-family: inherit;
+    cursor: pointer;
+}
         .about {
             background: var(--lav);
             text-align: center
@@ -211,6 +248,91 @@
                 padding: 40px 5%
             }
         }
+
+            /* Cart */
+
+.cart-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000070;
+    z-index: 1000;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    text-align: center;
+}
+
+.close-cart {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    border: none;
+    background: none;
+    color: var(--purple);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.cart-total {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--purple);
+    margin: 20px 0;
+}
+/* Checkout Form */
+
+#checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+#checkout-form label {
+    font-weight: bold;
+    color: var(--purple);
+}
+
+#checkout-form input,
+#checkout-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--lav);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: white;
+}
+
+#checkout-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#checkout-form .btn {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+    margin-top: 5px;
+}
+
+.instagram-order {
+    background: #8b5ca8;
+}
     </style>
 </head>
 
@@ -218,8 +340,17 @@
     <header>
         <div class="logo">
     <img src="images/logo.jpeg" alt="Rosavella"></div>
-        <nav><a href="#home">الرئيسية</a><a href="#products">منتجاتنا</a><a href="#about">من نحن</a><a
-                href="#contact">تواصلي معنا </a></nav>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#about">من نحن</a>
+            <a href="#contact">تواصلي معنا</a>
+
+            <button class="cart-button" onclick="openCart()">
+                🛒 السلة
+                <span id="cart-count">0</span>
+            </button>
+        </nav>
     </header>
     <main>
         <section class="hero" id="home">
@@ -230,9 +361,13 @@
         <section id="products">
             <div class="wrap">
                 <h2>منتجاتنا</h2>
-                <div class="filters" aria-label="تصفية المنتجات"><button class="active"
-                        data-filter="all">الكل</button><button data-filter="baby">للأطفال</button><button
-                        data-filter="accessory">إكسسوارات</button><button data-filter="home">ديكور المنزل</button><button data-filter="home">ملابس الشتاء</button></div>
+                <div class="filters" aria-label="تصفية المنتجات">
+                    <button class="active" data-filter="all">الكل</button>
+                    <button data-filter="baby">للأطفال</button>
+                    <button data-filter="accessory">إكسسوارات</button>
+                    <button data-filter="home">ديكور المنزل</button>
+                    <button data-filter="winter">ملابس الشتاء</button>
+                </div>
                 <div class="grid" id="grid"></div>
             </div>
         </section>
@@ -250,37 +385,738 @@
                 instagram ♡</a>
         </section>
     </main>
+                <!-- Cart Window -->
+            <div id="cart-modal" class="cart-modal">
+                <div class="cart-box">
+
+                    <button class="close-cart" onclick="closeCart()">×</button>
+
+                    <h2>🛒 سلة مشترياتك</h2>
+
+                    <div id="cart-items">
+                        <p>سلتك فارغة حاليًا ♡</p>
+                    </div>
+
+                    <div class="cart-total">
+                        المجموع: <span id="cart-total">0</span> DH
+                    </div>
+
+                    <button class="btn" onclick="closeCart()">
+                متابعة التسوق
+                    </button>
+
+                    <button class="btn" onclick="openCheckout()" style="margin-top:10px;">
+                        إتمام الطلب ♡
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Checkout Window -->
+<div id="checkout-modal" class="cart-modal">
+
+    <div class="cart-box">
+
+        <button class="close-cart" onclick="closeCheckout()">×</button>
+
+        <h2>إتمام طلبك ♡</h2>
+
+        <p>يرجى إدخال معلوماتك لتأكيد الطلب</p>
+
+        <form id="checkout-form">
+
+            <label>الاسم الكامل</label>
+            <input type="text" id="customer-name"
+                placeholder="اسمك الكامل" required>
+
+            <label>رقم الهاتف</label>
+            <input type="tel" id="customer-phone"
+                placeholder="06XXXXXXXX" required>
+
+            <label>المدينة</label>
+            <input type="text" id="customer-city"
+                placeholder="مدينتك" required>
+
+            <label>العنوان (اختياري)</label>
+            <textarea id="customer-address"
+                placeholder="العنوان بالتفصيل"></textarea>
+
+            <label>ملاحظات على الطلب (اختياري)</label>
+            <textarea id="customer-notes"
+                placeholder="اللون أو أي تفاصيل إضافية"></textarea>
+
+            <button type="button" class="btn"
+                onclick="sendWhatsAppOrder()">
+                💚 إرسال الطلب عبر WhatsApp
+            </button>
+
+            <button type="button" class="btn instagram-order"
+                onclick="sendInstagramOrder()">
+                💜 إرسال الطلب عبر Instagram
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
     <footer>© <span id="year"></span> Rosavella · Handmade with love</footer>
     <script>
-        // عدّلي المنتجات هنا. ضعي صورك داخل مجلد images ثم اكتبي مسار الصورة.
-        // السعر null يعني أن السعر لم يُحدّد بعد.
-        const products = [
-            { name: 'بطانية بوكيه الورد flower boucket blanket ', category: 'baby', price: 350, image: 'images/blanket.jpeg', emoji: '🌹', description: 'بطانية كروشيه بتصميم ورود أنيق (الثمن حسب المقاس )   ' },
-            { name: 'حافظة مناديل ', category: 'home', price: 70, image: 'images/clinex.jpeg', emoji: '🌹', description: 'حافظة مناديل كروشيه بشكل بوكيه الورد بتصميم أنيق' },
-            { name: "مفارش طاولات",category: "home", price: 85, image: "images/table.jpeg", emoji: "🤎", description: "مفارش طاولات متوفرة بجميع المقاسات و الألوان \nالثمن حسب المقاس ابتداءا من 85dh \n85dh/25cm\n165dh/50cm \n250dh/70cm\n300dh/1m\n"},
-            { name: 'قاعدة كوب Coasters ', category: 'home', price: 25, image: 'images/coasters.jpeg', emoji: '☕', description: 'تفاصيل كروشيه لطاولتك' },
-            { name: 'بوتيات أطفال Baby booties ', category: 'baby', price: 50, image: 'images/babybooties.jpeg', emoji: '🧶', description: 'بوتيات صغيرة مصنوعة يدويًا' },
-            { name: ' تدفئة اليدين Handwarmers ', category: 'accessory', price: 45, image: 'images/handwarmers2.jpeg', emoji: '🧤', description: 'قطعة دافئة بلمسة أنيقة' },
-            { name: '  باندا الشعر  headband ', category: 'accessory', price: 35, image: 'images/headband.jpeg', emoji: '🧤', description: 'قطعة دافئة بلمسة أنيقة   متوفرة بجميع الألوان ' },
-            { name: 'علاقة مفاتيح keyChain', category: 'accessory', price: 15, image: 'images/keychain.jpeg', emoji: '🎀', description: 'إكسسوار لطيف للمفاتيح والحقائب' },
-        ];
-        const grid = document.getElementById('grid');
-        function render(filter = 'all') {
-            grid.replaceChildren();
-            products.filter(p => filter === 'all' || p.category === filter).forEach(p => {
-                const card = document.createElement('article'); card.className = 'product';
-                const media = p.image ? document.createElement('img') : document.createElement('div');
-                if (p.image) { media.src = p.image; media.alt = p.name; media.loading = 'lazy'; media.onerror = () => { media.replaceWith(Object.assign(document.createElement('div'), { className: 'placeholder', textContent: p.emoji })) } } else { media.className = 'placeholder'; media.textContent = p.emoji }
-                const details = document.createElement('div'); details.className = 'details';
-                const title = document.createElement('h3'); title.textContent = p.name;
-                const desc = document.createElement('p'); desc.textContent = p.description;
-                const price = document.createElement('p'); price.className = 'price'; price.textContent = p.price === null ? 'السعر عند الطلب' : p.price + ' DH';
-                const link = document.createElement('a'); link.className = 'btn'; link.href = 'https://www.instagram.com/rosavella_crochet/'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'للطلب و الاستفسار ';
-                details.append(title, desc, price, link); card.append(media, details); grid.append(card);
+    
+        // ===============================
+// منتجات Rosavella
+// ===============================
+
+const products = [
+
+    {
+        name: 'بطانية بوكيه الورد Flower Bouquet Blanket',
+        category: 'winter',
+        sizes: [
+            { size: '80 cm', price: 300 },
+            { size: '90 cm', price: 350 },
+            { size: '100 cm', price: 450 },
+            { size: '120 cm', price: 550 },
+            { size: '150 cm', price: 650 }
+        ],
+        image: 'images/blanket.jpeg',
+        emoji: '🌹',
+        description: 'بطانية كروشيه بتصميم ورود أنيق'
+    },
+
+    {
+        name: 'حافظة مناديل',
+        category: 'home',
+        price: 70,
+        image: 'images/clinex.jpeg',
+        emoji: '🌹',
+        description: 'حافظة مناديل كروشيه بشكل بوكيه الورد بتصميم أنيق'
+    },
+
+    {
+        name: 'مفارش طاولات',
+        category: 'home',
+        price: 40,
+        image: 'images/table.jpeg',
+        emoji: '🤎',
+        description: 'مفارش طاولات متوفرة بجميع المقاسات والألوان',
+        sizes: [
+            { size: '25 سم', price: 50 },
+            { size: '35 سم', price: 70 },
+            { size: '40 سم', price: 85 },
+            { size: '50 سم', price: 100 },
+            { size: '60 سم', price: 150 },
+            { size: '70 سم', price: 250 },
+            { size: '80 سم', price: 300 },
+            { size: '90 سم', price: 350 },
+            { size: '100 سم', price: 450 }
+        ]
+    },
+
+    {
+        name: 'قاعدة كوب Coasters',
+        category: 'home',
+        price: 25,
+        image: 'images/coasters.jpeg',
+        emoji: '☕',
+        description: 'تفاصيل كروشيه لطاولتك'
+    },
+
+    {
+        name: 'قبعة أطفال Baby Beanie',
+        category: 'baby',
+        price: 80,
+        image: 'images/babybeanie.jpeg',
+        emoji: '🧶',
+        description: 'قبعة أطفال كروشيه دافئة، متوفرة بألوان مختلفة'
+    },
+
+    {
+        name: 'كارديغان أطفال Baby Cardigan',
+        category: 'baby',
+        price: 280,
+        image: 'images/babycardigan.jpeg',
+        emoji: '🧶',
+        description: 'كارديغان أطفال مصنوع يدويًا، متوفر بألوان ومقاسات مختلفة'
+    },
+
+    {
+        name: 'بوتيات أطفال Baby Booties',
+        category: 'baby',
+        price: 50,
+        image: 'images/babybooties.jpeg',
+        emoji: '🧶',
+        description: 'بوتيات صغيرة مصنوعة يدويًا'
+    },
+
+    {
+        name: 'تدفئة اليدين Handwarmers',
+        category: 'winter',
+        price: 45,
+        image: 'images/handwarmers2.jpeg',
+        emoji: '🧤',
+        description: 'قطعة دافئة بلمسة أنيقة'
+    },
+
+    {
+        name: 'باندا الشعر Headband',
+        category: 'accessory',
+        price: 35,
+        image: 'images/headband.jpeg',
+        emoji: '🎀',
+        description: 'قطعة دافئة بلمسة أنيقة، متوفرة بجميع الألوان'
+    },
+
+    {
+        name: 'علاقة مفاتيح Keychain',
+        category: 'accessory',
+        price: 15,
+        image: 'images/keychain.jpeg',
+        emoji: '🎀',
+        description: 'إكسسوار لطيف للمفاتيح والحقائب'
+    }
+
+];
+
+
+// ===============================
+// تجهيز السلة
+// ===============================
+
+const grid = document.getElementById('grid');
+
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem('rosavellaCart')) || [];
+} catch (error) {
+    cart = [];
+}
+
+
+// حفظ السلة
+function saveCart() {
+    localStorage.setItem('rosavellaCart', JSON.stringify(cart));
+    updateCartCount();
+}
+
+
+// تحديث عدد المنتجات بجانب السلة
+function updateCartCount() {
+
+    const count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    document.getElementById('cart-count').textContent = count;
+}
+
+
+// ===============================
+// إضافة منتج إلى السلة
+// ===============================
+
+function addToCart(product, selectedSize = '', selectedPrice = null) {
+
+    const price = selectedPrice !== null
+        ? selectedPrice
+        : product.price;
+
+    if (price === null || price === undefined) {
+        alert('يرجى التواصل معنا لمعرفة سعر هذا المنتج ♡');
+        return;
+    }
+
+    const cartKey = product.name + selectedSize;
+
+    const existingItem = cart.find(
+        item => item.cartKey === cartKey
+    );
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            cartKey: cartKey,
+            name: product.name,
+            size: selectedSize,
+            price: price,
+            quantity: 1,
+            image: product.image
+        });
+
+    }
+
+    saveCart();
+
+    alert('تمت إضافة المنتج إلى سلتك ♡');
+}
+
+
+// ===============================
+// عرض المنتجات
+// ===============================
+
+function render(filter = 'all') {
+
+    grid.replaceChildren();
+
+    products
+        .filter(p => filter === 'all' || p.category === filter)
+        .forEach(p => {
+
+            const card = document.createElement('article');
+            card.className = 'product';
+
+            // صورة المنتج
+            const media = document.createElement('img');
+
+            media.src = p.image;
+            media.alt = p.name;
+            media.loading = 'lazy';
+
+            media.onerror = () => {
+
+                const placeholder = document.createElement('div');
+
+                placeholder.className = 'placeholder';
+                placeholder.textContent = p.emoji;
+
+                media.replaceWith(placeholder);
+
+            };
+
+            // تفاصيل المنتج
+            const details = document.createElement('div');
+            details.className = 'details';
+
+            const title = document.createElement('h3');
+            title.textContent = p.name;
+
+            const desc = document.createElement('p');
+            desc.textContent = p.description;
+
+            const price = document.createElement('p');
+            price.className = 'price';
+
+            let sizeSelect = null;
+
+            // المنتجات التي لها مقاسات
+            if (p.sizes) {
+
+                const sizeLabel = document.createElement('label');
+                sizeLabel.textContent = 'اختاري المقاس:';
+
+                sizeSelect = document.createElement('select');
+
+                sizeSelect.style.cssText =
+                    'width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #cabbe7;font:inherit;';
+
+                p.sizes.forEach((s, index) => {
+
+                    const option = document.createElement('option');
+
+                    option.value = index;
+                    option.textContent = s.size + ' — ' + s.price + ' DH';
+
+                    sizeSelect.appendChild(option);
+
+                });
+
+                price.textContent = p.sizes[0].price + ' DH';
+
+                sizeSelect.addEventListener('change', () => {
+
+                    const selected = p.sizes[sizeSelect.value];
+
+                    price.textContent = selected.price + ' DH';
+
+                });
+
+                details.append(sizeLabel, sizeSelect);
+
+            } else {
+
+                price.textContent =
+                    p.price === null
+                        ? 'السعر عند الطلب'
+                        : p.price + ' DH';
+
+            }
+
+            // زر إضافة إلى السلة
+            const addButton = document.createElement('button');
+
+            addButton.className = 'btn';
+            addButton.textContent = '🛒 أضيفي إلى السلة';
+
+            addButton.addEventListener('click', () => {
+
+                if (p.sizes) {
+
+                    const selectedIndex = sizeSelect.value;
+
+                    const selected = p.sizes[selectedIndex];
+
+                    addToCart(
+                        p,
+                        selected.size,
+                        selected.price
+                    );
+
+                } else {
+
+                    addToCart(p);
+
+                }
+
             });
+
+            details.append(title, desc, price, addButton);
+
+            card.append(media, details);
+
+            grid.append(card);
+
+        });
+
+}
+
+
+// ===============================
+// تشغيل أزرار الفئات
+// ===============================
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('[data-filter]').forEach(b => {
+            b.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        render(button.dataset.filter);
+
+    });
+
+});
+
+
+// ===============================
+// عرض محتويات السلة
+// ===============================
+
+function renderCart() {
+
+    const cartItems = document.getElementById('cart-items');
+
+    const cartTotal = document.getElementById('cart-total');
+
+    cartItems.replaceChildren();
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = '<p>سلتك فارغة حاليًا ♡</p>';
+
+        cartTotal.textContent = '0';
+
+        return;
+
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+
+        const itemBox = document.createElement('div');
+
+        itemBox.style.cssText =
+            'border-bottom:1px solid #eee;padding:12px 0;margin-bottom:10px;';
+
+        // اسم المنتج والمقاس
+        const name = document.createElement('p');
+
+        name.textContent = item.name;
+
+        if (item.size) {
+            name.textContent += ' — ' + item.size;
         }
-        document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active')); button.classList.add('active'); render(button.dataset.filter) }));
-        document.getElementById('year').textContent = new Date().getFullYear(); render();
+
+        // السعر
+        const price = document.createElement('p');
+
+        price.textContent =
+            item.price + ' DH × ' + item.quantity;
+
+        // أزرار الكمية
+        const quantityButtons = document.createElement('div');
+
+        // إنقاص الكمية
+        const decrease = document.createElement('button');
+
+        decrease.textContent = '−';
+
+        decrease.onclick = () => {
+
+            if (item.quantity > 1) {
+
+                item.quantity--;
+
+            } else {
+
+                cart.splice(index, 1);
+
+            }
+
+            saveCart();
+            renderCart();
+
+        };
+
+        // عرض العدد
+        const quantity = document.createElement('span');
+
+        quantity.textContent = ' ' + item.quantity + ' ';
+
+        // زيادة الكمية
+        const increase = document.createElement('button');
+
+        increase.textContent = '+';
+
+        increase.onclick = () => {
+
+            item.quantity++;
+
+            saveCart();
+            renderCart();
+
+        };
+
+        // حذف المنتج
+        const remove = document.createElement('button');
+
+        remove.textContent = 'حذف 🗑️';
+
+        remove.onclick = () => {
+
+            cart.splice(index, 1);
+
+            saveCart();
+            renderCart();
+
+        };
+
+        quantityButtons.append(
+            decrease,
+            quantity,
+            increase,
+            remove
+        );
+
+        itemBox.append(
+            name,
+            price,
+            quantityButtons
+        );
+
+        cartItems.appendChild(itemBox);
+
+    });
+
+    cartTotal.textContent = total;
+
+}
+
+
+// ===============================
+// فتح وإغلاق السلة
+// ===============================
+
+function openCart() {
+
+    renderCart();
+
+    document.getElementById('cart-modal').style.display = 'flex';
+
+}
+
+function closeCart() {
+
+    document.getElementById('cart-modal').style.display = 'none';
+
+}
+
+
+// ===============================
+// تشغيل الموقع
+// ===============================
+
+document.getElementById('year').textContent =new Date().getFullYear();render();updateCartCount();
+// ===============================
+// إتمام الطلب
+// ===============================
+
+// فتح نافذة إتمام الطلب
+function openCheckout() {
+
+    if (cart.length === 0) {
+        alert("السلة فارغة ♡");
+        return;
+    }
+
+    closeCart();
+
+    document.getElementById('checkout-modal').style.display = 'flex';
+
+}
+
+
+// إغلاق نافذة إتمام الطلب
+function closeCheckout() {
+
+    document.getElementById('checkout-modal').style.display = 'none';
+
+}
+
+
+// ===============================
+// تجهيز رسالة الطلب
+// ===============================
+
+function createOrderMessage() {
+
+    const name = document.getElementById('customer-name').value.trim();
+
+    const phone = document.getElementById('customer-phone').value.trim();
+
+    const city = document.getElementById('customer-city').value.trim();
+
+    const address = document.getElementById('customer-address').value.trim();
+
+    const notes = document.getElementById('customer-notes').value.trim();
+
+    let message = "🌸 طلب جديد من Rosavella 🌸\n\n";
+
+    message += "👤 الاسم: " + name + "\n";
+
+    message += "📞 الهاتف: " + phone + "\n";
+
+    message += "📍 المدينة: " + city + "\n";
+
+    if (address) {
+        message += "🏠 العنوان: " + address + "\n";
+    }
+
+    message += "\n🛍️ المنتجات:\n";
+
+    cart.forEach((item, index) => {
+
+        message += "\n" + (index + 1) + ". " + item.name;
+
+        if (item.size) {
+            message += " - المقاس: " + item.size;
+        }
+
+        message += "\n";
+
+        message += "الكمية: " + item.quantity + "\n";
+
+        message += "الثمن: " + (item.price * item.quantity) + " DH\n";
+
+    });
+
+    message += "\n💰 المجموع: " + getCartTotal() + " DH\n";
+
+    if (notes) {
+        message += "\n📝 ملاحظات: " + notes + "\n";
+    }
+
+    message += "\nشكراً لاختيار Rosavella ♡";
+
+    return message;
+
+}
+
+
+// ===============================
+// حساب مجموع الطلب
+// ===============================
+
+function getCartTotal() {
+
+    return cart.reduce((total, item) => {
+
+        return total + (item.price * item.quantity);
+
+    }, 0);
+
+}
+
+
+// ===============================
+// إرسال الطلب عبر WhatsApp
+// ===============================
+
+function sendWhatsAppOrder() {
+
+    const form = document.getElementById('checkout-form');
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const message = createOrderMessage();
+
+    // ضعي رقم WhatsApp الخاص بك هنا
+    const phoneNumber = "212719530419";
+
+    const url = "https://wa.me/" + phoneNumber
+        + "?text=" + encodeURIComponent(message);
+
+    window.open(url, '_blank');
+
+}
+
+
+// ===============================
+// إرسال الطلب عبر Instagram
+// ===============================
+
+function sendInstagramOrder() {
+
+    const form = document.getElementById('checkout-form');
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const message = createOrderMessage();
+
+    navigator.clipboard.writeText(message)
+
+        .then(() => {
+
+            alert("تم نسخ رسالة الطلب ♡\nالصقي الرسالة في محادثة Instagram بعد فتحها.");
+
+        })
+
+        .catch(() => {
+
+            alert("لم يتم نسخ الرسالة تلقائيًا. يمكنك نسخها يدويًا.");
+
+        });
+
+    window.open("https://ig.me/m/rosavella_crochet", "_blank");
+
+}
     </script>
 </body>
 
