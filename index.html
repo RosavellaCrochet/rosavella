@@ -5,6 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Rosavella — كروشيه مصنوع يدويًا في طنجة، المغرب.">
+    <!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HQC5B9MDLD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HQC5B9MDLD');
+</script>
    <meta property="og:type" content="website">
 <meta property="og:url" content="https://rosavellacrochet.github.io/rosavella/">
 <meta property="og:title" content="Rosavella | Handmade Crochet">
@@ -652,6 +660,17 @@ function addToCart(product, selectedSize = '', selectedPrice = null) {
     }
 
     saveCart();
+    if (typeof gtag === 'function') {
+    gtag('event', 'add_to_cart', {
+        currency: 'MAD',
+        value: price,
+        items: [{
+            item_name: product.name,
+            price: price,
+            quantity: 1
+        }]
+    });
+}
 
     alert('تمت إضافة المنتج إلى سلتك ♡');
 }
@@ -850,11 +869,16 @@ function renderCart() {
             name.textContent += ' — ' + item.size;
         }
 
-        // السعر
-        const price = document.createElement('p');
+       // السعر
+const price = document.createElement('p');
 
-        price.textContent =
-            item.price + ' DH × ' + item.quantity;
+price.dir = 'ltr';
+price.style.direction = 'ltr';
+price.style.unicodeBidi = 'isolate';
+price.style.textAlign = 'center';
+
+price.textContent =
+    item.price + ' DH × ' + item.quantity;
 
         // أزرار الكمية
         const quantityButtons = document.createElement('div');
@@ -971,7 +995,12 @@ function openCheckout() {
         alert("السلة فارغة ♡");
         return;
     }
-
+if (typeof gtag === 'function') {
+    gtag('event', 'begin_checkout', {
+        currency: 'MAD',
+        value: getCartTotal()
+    });
+}
     closeCart();
 
     document.getElementById('checkout-modal').style.display = 'flex';
